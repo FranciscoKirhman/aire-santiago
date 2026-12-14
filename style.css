@@ -77,3 +77,40 @@ button:focus-visible,summary:focus-visible,a:focus-visible,article:focus{outline
 #list .choose{font-size:1.15rem;font-weight:700;text-align:left}
 #list .choose[aria-current="true"]{text-decoration:underline;text-underline-offset:.22em}
 @media(max-width:420px){.frame iframe{height:360px}.hero .links{flex-wrap:wrap}}
+
+/* ICAP and AQI use separate thresholds and labels. Gray always means no current reading. */
+[data-band="green"]{--band:#137c4d;--ink:#065635;--tint:#e5f5ea}
+[data-band="yellow"]{--band:#9f7600;--ink:#614700;--tint:#fff4c9}
+[data-band="orange"]{--band:#b54c00;--ink:#763000;--tint:#fff0dc}
+[data-band="red"]{--band:#b52a35;--ink:#7c1724;--tint:#fce7e9}
+[data-band="purple"]{--band:#7946a1;--ink:#561f7b;--tint:#f2e8fa}
+[data-band="maroon"]{--band:#74152d;--ink:#671025;--tint:#f8e5eb}
+[data-band="gray"]{--band:#58645f;--ink:#384844;--tint:#e9eeea}
+.hero[data-state="recent"] .rating,.hero[data-state="recent"] .fresh{color:var(--ink,#143639)}
+.hero[data-state="recent"] .fresh{background:var(--tint,#e8f3f1)}
+.hero #hero-category{font-weight:700;font-size:.94rem;margin-top:.2rem}
+#list article[data-state="recent"] .tag{display:inline-block;padding:.15rem .5rem;border-radius:.4rem;color:var(--ink,#143639);background:var(--tint,#e8f3f1)}
+.scale{margin:.7rem 0}
+.scale h3{margin:0 0 .35rem;font-size:1rem;line-height:1.2}
+.scale-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.4rem),1fr));gap:.35rem;padding:0;margin:0}
+.scale-list li{min-width:0;border-left:.25rem solid var(--band);border-radius:.45rem;background:var(--tint);color:var(--ink);padding:.25rem .45rem;line-height:1.22;font-size:.81rem}
+.scale-list li b,.scale-list li span{display:block}
+.scale-list li[aria-current="true"]{outline:2px solid var(--band);outline-offset:1px}
+.terms{padding:.15rem .75rem;background:#fff;border-color:#bdd4cf;margin:.75rem 0}
+.terms summary{color:#134744}
+.info-dot{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;line-height:1;border:1px solid currentColor;border-radius:50%;font-size:.95rem;margin-right:.35rem}
+.terms dl{margin:.15rem 0 .6rem}
+.terms dt{font-weight:720}
+.terms dd{margin:0 0 .6rem;color:#354e48}
+/* A filled, high-contrast tile makes the selected category visible at a glance. */
+.hero .rating strong{
+ display:grid;place-items:center;inline-size:clamp(5.65rem,25vw,7.5rem);
+ aspect-ratio:1;flex:none;border-radius:.9rem;color:white;
+ background:var(--tile,var(--band,#58645f));
+ font-size:clamp(2.45rem,12vw,4.1rem);letter-spacing:-.035em;
+}
+.hero .rating strong[data-digits="3"]{font-size:clamp(2.1rem,10vw,3.5rem)}
+.hero .rating strong[data-digits="4"],.hero .rating strong[data-digits="5"]{font-size:clamp(1.65rem,8vw,2.9rem)}
+[data-band="green"]{--tile:#137448}[data-band="yellow"]{--tile:#766000}
+[data-band="orange"]{--tile:#a34400}[data-band="red"]{--tile:#ae2630}
+[data-band="purple"]{--tile:#75419b}[data-band="maroon"]{--tile:#74152d}

@@ -24,11 +24,33 @@
 <section id="hero" class="hero" data-state="empty" aria-labelledby="station-title">
   <p class="source">SINCA · ESTACIÓN PÚBLICA</p>
   <h2 id="station-title">Las Condes</h2>
-  <p id="station-caption">Estación de referencia. No es una medición en tu domicilio.</p>
-  <div class="rating"><strong id="hero-index">—</strong><div><b>ICAP</b><span>MP2,5</span></div></div>
+  <p id="station-caption">Referencia para el sector. No es una medición en tu domicilio.</p>
+  <div class="rating"><strong id="hero-index">—</strong><div><b>ICAP</b><span>MP2,5</span><span id="hero-category">Sin dato</span></div></div>
   <p id="measurement">Esperando una lectura del Ministerio del Medio Ambiente.</p>
   <div class="meta"><p id="observed">Hora observada: sin dato</p><p id="fetched">Consulta: sin dato</p></div>
   <p class="fresh" id="status" role="status">Consultando SINCA…</p>
+  <div class="scale" aria-labelledby="icap-scale-title">
+    <h3 id="icap-scale-title">Escala chilena · ICAP</h3>
+    <ul class="scale-list">
+      <li data-band="green"><b>Bueno</b><span>0–99</span></li>
+      <li data-band="yellow"><b>Regular</b><span>100–199</span></li>
+      <li data-band="orange"><b>Alerta</b><span>200–299</span></li>
+      <li data-band="red"><b>Preemergencia</b><span>300–499</span></li>
+      <li data-band="purple"><b>Emergencia</b><span>500 o más</span></li>
+    </ul>
+  </div>
+  <details id="terms" class="terms">
+    <summary><span class="info-dot" aria-hidden="true">i</span> ¿Qué significa ICAP?</summary>
+    <dl>
+      <dt>ICAP</dt><dd>Índice de Calidad de Aire por Partículas Respirables. Convierte una concentración de partículas en un número y una categoría. Un número más alto indica más contaminación en esta escala.</dd>
+      <dt>MP2,5</dt><dd>Partículas finas de hasta 2,5 micrómetros. La ficha muestra cuánto había de esas partículas en un metro cúbico de aire (µg/m³). El ICAP de esta ficha corresponde solo a MP2,5, no a todos los contaminantes.</dd>
+      <dt>Promedio móvil de 24 horas</dt><dd>Resume las mediciones de las 24 horas previas a la hora observada. No es una medición instantánea ni la hora en que abriste esta página.</dd>
+      <dt>SINCA</dt><dd>Sistema de Información Nacional de Calidad del Aire del Ministerio del Medio Ambiente. Aquí se muestran sus datos preliminares.</dd>
+      <dt>AQI y WAQI</dt><dd>AQI significa índice de calidad del aire. Es la escala que usa el mapa externo de WAQI (World Air Quality Index), diferente del ICAP chileno. Los números de ambas escalas no se comparan directamente.</dd>
+    </dl>
+    <p>La estación pública describe el aire de su entorno. Puede variar de una calle a otra por el tráfico, el viento o la altura. Un dato atrasado o desconocido queda gris. Los colores de la escala ICAP son de la app; el morado representa Emergencia.</p>
+    <p class="links"><a href="https://airerm.mma.gob.cl/calidad-del-aire/">Escala oficial del MMA</a><a href="https://sinca1.mma.gob.cl/index.php/pagina/index/id/faq">Preguntas frecuentes de SINCA</a></p>
+  </details>
   <div class="links"><button id="refresh" type="button">Actualizar</button><a id="hero-sinca" href="https://sinca.mma.gob.cl/index.php/estacion/index/key/D13">Ficha oficial</a></div>
 </section>
 
@@ -41,6 +63,18 @@
 <button type="button" class="unlock" id="unlock" hidden><span>Tocar para usar el mapa</span></button>
 </div>
 <p class="links"><a href="https://aqicn.org/city/chile/las-condes/es/">Ficha WAQI Las Condes</a><a href="https://aqicn.org/map/santiago/es/">Mapa completo</a></p>
+<div class="scale" aria-labelledby="aqi-scale-title">
+  <h3 id="aqi-scale-title">Escala del mapa WAQI · AQI</h3>
+  <ul class="scale-list">
+    <li data-band="green"><b>Bueno</b><span>0–50</span></li>
+    <li data-band="yellow"><b>Moderado</b><span>51–100</span></li>
+    <li data-band="orange"><b>Dañino para grupos sensibles</b><span>101–150</span></li>
+    <li data-band="red"><b>Dañino</b><span>151–200</span></li>
+    <li data-band="purple"><b>Muy dañino</b><span>201–300</span></li>
+    <li data-band="maroon"><b>Peligroso</b><span>301 o más</span></li>
+  </ul>
+  <p><a class="link" href="https://www.airnow.gov/aqi/aqi-basics/">Ver escala AQI de AirNow</a></p>
+</div>
 </section>
 
 <section class="sinca" aria-labelledby="sinca-title">

@@ -1,4 +1,4 @@
-import {SOURCE,STATIONS,readStations,freshness} from './sinca-data.mjs';
+import {SOURCE,STATIONS,readStations,freshness,icapBand} from './sinca-data.mjs';
 const el=id=>document.getElementById(id);
 const date=new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'short',hourCycle:'h23',timeZone:'America/Santiago'});
 const number=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2});
@@ -30,9 +30,17 @@ function select(s){
 function render(){
  const r=latest(selected.key), status=state(r,selected.key), hero=el('hero');
  hero.dataset.state=status;
+ const band=status==='recent'?icapBand(r.icap):null;
+ hero.dataset.band=band?.id||'gray';
+ el('hero-category').textContent=band?.label||(r?'No actual':'Sin dato');
+ for(const swatch of document.querySelectorAll('#hero .scale-list li')){
+  if(band?.id===swatch.dataset.band)swatch.setAttribute('aria-current','true');
+  else swatch.removeAttribute('aria-current');
+ }
  el('station-title').textContent=selected.name;
  el('hero-sinca').href=sinca(selected);
  el('hero-index').textContent=r?String(r.icap):'—';
+ el('hero-index').dataset.digits=String(el('hero-index').textContent.length);
  el('measurement').textContent=r?'MP2,5: '+number.format(r.pm)+' µg/m³ · promedio móvil 24 h':'Todavía no hay una lectura horaria de MP2,5 verificable.';
  clockAt('observed','Hora observada',r?.time);
  clockAt('fetched','Última consulta con datos',index?.checked);
@@ -64,7 +72,9 @@ function card(s){
  star.setAttribute('aria-label','Favorita: '+s.name);star.setAttribute('aria-pressed',String(saved.includes(s.id)));
  star.onclick=()=>{saved=saved.includes(s.id)?saved.filter(id=>id!==s.id):[...saved,s.id];if(!local.write(kv.favorites,saved))el('msg').textContent='Favoritas disponibles solo en esta sesión.';render();(el(star.id)||el('fav')).focus()};
  top.append(choose,star);
- const badge=text('strong',r?'ICAP '+r.icap+(stateName==='stale'?' · no actual':''):'Sin lectura horaria');badge.className='tag';
+ const band=stateName==='recent'?icapBand(r.icap):null;
+ article.dataset.band=band?.id||'gray';
+ const badge=text('strong',r?'ICAP '+r.icap+' · '+(band?.label||'no actual'):'Sin lectura horaria');badge.className='tag';
  const observed=text('p',r?'Observado: '+when(r.time):'El registro anterior está en la exportación archivada.');
  const link=text('a','Ficha SINCA');link.href=sinca(s);
  article.append(top,badge,observed,link);

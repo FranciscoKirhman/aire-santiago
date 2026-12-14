@@ -49,3 +49,15 @@ export function freshness(reading,now=Date.now(),verified=true){
  if(!reading||!Number.isFinite(reading.time)||reading.time>now)return 'empty';
  return verified && now-reading.time<=120*60*1000 ? 'recent' : 'stale';
 }
+
+
+// Official Chilean ICAP categories (MMA Región Metropolitana). The UI palette
+// is a separate visual encoding, not an official Chilean color designation.
+export function icapBand(i){
+ if(!Number.isFinite(i)||i<0)return null;
+ if(i<100)return {id:'green',label:'Bueno'};
+ if(i<200)return {id:'yellow',label:'Regular'};
+ if(i<300)return {id:'orange',label:'Alerta'};
+ if(i<500)return {id:'red',label:'Preemergencia'};
+ return {id:'purple',label:'Emergencia'};
+}
