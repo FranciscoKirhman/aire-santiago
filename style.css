@@ -1,1 +1,63 @@
-*{box-sizing:border-box}html{background:#e8f3f1;color:#143639;font:100%/1.5 system-ui,sans-serif}body{margin:0;background:radial-gradient(ellipse at top right,#b2dfd5,transparent 38rem)}main{max-width:42rem;margin:auto;padding:2rem max(1rem,env(safe-area-inset-left)) 3rem}header{padding:.7rem .4rem 1rem}small{font-size:.84rem}header small{letter-spacing:.13em;font-weight:700}h1{font-size:clamp(2.6rem,9vw,4rem);letter-spacing:-.065em;line-height:1.05;margin:.75rem 0}h2{letter-spacing:-.035em;margin:1.4rem 0 .6rem}p{margin:.45rem 0 .8rem}section,details,article{border:1px solid #fff;background:#ffffffbd;backdrop-filter:blur(12px);border-radius:1.2rem;padding:1rem;margin:.75rem 0}section h2{margin-top:0}.notice{background:#fff4da;color:#593f12}.notice strong{font-size:1.2rem}a{color:#005a5b;text-underline-offset:.18em}button,summary{cursor:pointer;font:inherit;min-height:44px}button{background:#fff;border:1px solid #638780;color:#173e43;border-radius:1rem;padding:.4rem .75rem}button[aria-pressed=true]{background:#174d49;color:white}nav{display:flex;gap:.35rem;flex-wrap:wrap}summary{font-weight:650}#map{position:relative;height:14rem;border-radius:.8rem;background-color:#d5e9e2;background-image:linear-gradient(#bddad1 1px,transparent 1px),linear-gradient(90deg,#bddad1 1px,transparent 1px);background-size:20% 20%}#map button{position:absolute;transform:translate(-50%,-50%);font-size:.875rem;padding:.25rem .55rem;white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:.4rem}h3{margin:0;font-size:1.24rem}article p{color:#425d5a}.tag{color:#6b4d16;font-weight:650}footer{font-size:.9rem;margin:1.5rem .35rem}button:focus-visible,summary:focus-visible,a:focus-visible,article:focus{outline:3px solid #11678e;outline-offset:2px}
+*{box-sizing:border-box}
+html{background:#e8f3f1;color:#143639;font:100%/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:7rem}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top right,#b2dfd5,transparent 38rem);overflow-wrap:break-word}
+main{max-width:42rem;margin:auto;padding:max(1.25rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+header{padding:.7rem .4rem 1rem}
+small{font-size:.84rem}
+header small{letter-spacing:.13em;font-weight:700}
+h1{font-size:clamp(2.4rem,9vw,4rem);letter-spacing:-.065em;line-height:1.05;margin:.75rem 0}
+h2{letter-spacing:-.035em;margin:1.4rem 0 .6rem;line-height:1.2}
+p{margin:.45rem 0 .8rem}
+section,details,article{border:1px solid #fff;background:#ffffffbd;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:1.2rem;padding:1rem;margin:.75rem 0}
+section h2{margin-top:0}
+.notice{background:#fff4da;color:#593f12}
+.notice strong{font-size:1.2rem}
+a{color:#005a5b;text-underline-offset:.18em}
+
+/* Fuentes claramente separadas */
+.source{display:inline-block;margin:0 0 .6rem;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.waqi{border-left:5px solid #7a6bb0}
+.waqi .source{background:#ece8f7;color:#43357a}
+.sinca{border-left:5px solid #1f7a5c;padding-bottom:.5rem}
+.sinca .source{background:#dcefe6;color:#14523d}
+.sinca details,.sinca article{background:#fff}
+
+/* Toque: objetivos de 44 pt como mínimo */
+button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,summary{cursor:pointer;font:inherit;min-height:44px}
+button{background:#fff;border:1px solid #638780;color:#173e43;border-radius:1rem;padding:.4rem .75rem}
+button:active{background:#dcefe6}
+button[aria-pressed=true]{background:#174d49;color:#fff}
+.link,.links a,article a{display:inline-flex;align-items:center;min-height:44px}
+.links{display:flex;flex-wrap:wrap;column-gap:1.25rem;margin:.25rem 0 0}
+summary{font-weight:650;display:list-item;padding:.6rem 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.row button{min-width:44px;min-height:44px;padding:0 .5rem;font-size:1.35rem;line-height:1}
+h3{margin:0;font-size:1.24rem}
+article{scroll-margin:5rem 0 8rem}
+article p{color:#425d5a;white-space:pre-line}
+.tag{color:#6b4d16;font-weight:650}
+
+/* Mapa WAQI: no atrapa el desplazamiento hasta que lo tocas */
+.frame{position:relative;border-radius:.8rem;overflow:hidden;background:#d5e9e2}
+.frame iframe{display:block;width:100%;height:min(380px,60svh);min-height:260px;border:0}
+.unlock{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:transparent;display:flex;align-items:flex-end;justify-content:center;padding:0 0 1rem}
+.unlock[hidden]{display:none}
+.unlock span{background:#173e43e6;color:#fff;border-radius:999px;padding:.7rem 1.1rem;font-weight:650;font-size:.95rem;box-shadow:0 4px 14px #0003}
+.unlock:active span{background:#0e2c2f}
+
+/* Mapa esquemático SINCA */
+#map{position:relative;height:16rem;border-radius:.8rem;background-color:#d5e9e2;background-image:linear-gradient(#bddad1 1px,transparent 1px),linear-gradient(90deg,#bddad1 1px,transparent 1px);background-size:20% 20%}
+#map button{position:absolute;transform:translate(-50%,-50%);font-size:.875rem;padding:.25rem .6rem;white-space:nowrap;box-shadow:0 2px 6px #0002}
+
+/* Barra de filtros al alcance del pulgar mientras ves SINCA */
+.dock{position:-webkit-sticky;position:sticky;bottom:calc(.5rem + env(safe-area-inset-bottom));z-index:2;margin:.75rem -.5rem 0;padding:.5rem;border-radius:1.2rem;background:#fffffff2;border:1px solid #cfe3dd;box-shadow:0 6px 22px #0d2f2a2e}
+.dock p{margin:0 .25rem .45rem;font-size:.9rem}
+.dock p:empty{display:none}
+nav{display:flex;gap:.4rem}
+nav button{flex:1 1 0;min-width:0;min-height:48px;padding:.3rem .35rem;line-height:1.15;text-wrap:balance;font-size:clamp(.85rem,3.9vw,1rem)}
+
+footer{font-size:.9rem;margin:1.5rem .35rem}
+button:focus-visible,summary:focus-visible,a:focus-visible,article:focus{outline:3px solid #11678e;outline-offset:2px}
+@media (pointer:fine){.unlock{display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

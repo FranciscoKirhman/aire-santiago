@@ -1,1 +1,55 @@
-<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173e43"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><title>Aire Santiago</title><link rel="stylesheet" href="style.css"><main><header><small>SANTIAGO · REGIÓN METROPOLITANA</small><h1>Aire Santiago</h1><p>Consulta las estaciones antes de salir a correr.</p></header><section class="notice" aria-live="polite"><strong id="status">Sin mediciones en directo</strong><p>Los valores guardados corresponden a la hora indicada en cada ficha. Revisa el episodio oficial antes de salir.</p><a href="https://airerm.mma.gob.cl/calidad-del-aire/">Consultar pronóstico y episodio oficial</a></section><section><h2>Estaciones de Santiago · AQI externo</h2><p>World Air Quality Index muestra su propia escala. Toca un punto y revisa la hora publicada por la estación.</p><iframe src="https://aqicn.org/maplet/santiago/?lat=-33.45&amp;lng=-70.65&amp;zoom=10" title="Mapa externo de AQI en Santiago" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:380px;border:0"></iframe><a href="https://aqicn.org/map/santiago/es/">Abrir el mapa en WAQI</a></section><h2>Estaciones oficiales · ICAP</h2><p>Última exportación disponible de SINCA, recopilada por <a href="https://datoambiental.cl/aire?region=Metropolitana">Dato Ambiental</a>. Consulta el tablero para ver si hay un registro posterior.</p><nav aria-label="Vista de estaciones"><button id="all" aria-pressed="true">Todas</button><button id="fav" aria-pressed="false">Favoritas</button><button id="near">Cerca de mí</button></nav><p id="msg" role="status"></p><details open><summary>Mapa de estaciones</summary><div id="map" aria-label="Mapa esquemático de Santiago, norte arriba"></div><small>Ubicación relativa · Norte arriba</small></details><div id="list"></div><section><h2>Actividad al aire libre</h2><p>En preemergencia y emergencia, el Ministerio del Medio Ambiente recomienda evitar la actividad al aire libre.</p><a href="https://mma.gob.cl/recomendaciones-en-alertas-sanitarias/">Recomendaciones del MMA</a> · <a href="https://www.airechile.mma.gob.cl/comunas/santiago">Aire Chile</a></section><footer><p>Los registros en línea de SINCA son preliminares y se actualizan cada hora. Última consulta al listado SINCA: <time id="checked"></time> (Santiago). Respuesta: acceso denegado.</p><a href="https://sinca.mma.gob.cl/mapa/?r=macam">Mapa oficial MACAM</a> · <a href="https://sinca.mma.gob.cl/index.php/pagina/index/id/validacion">Validación de datos</a></footer></main><script src="app.js"></script></html>
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8f3f1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Calidad del aire en Santiago antes de salir a correr: mapa WAQI y registros oficiales SINCA.">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aire Santiago">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon192.png">
+<title>Aire Santiago</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><small>SANTIAGO · REGIÓN METROPOLITANA</small><h1>Aire Santiago</h1><p>Consulta las estaciones antes de salir a correr.</p></header>
+
+<section class="notice" aria-live="polite"><strong id="status">Sin mediciones en directo</strong><p>Los valores guardados corresponden a la hora indicada en cada ficha. Revisa el episodio oficial antes de salir.</p><a class="link" href="https://airerm.mma.gob.cl/calidad-del-aire/">Consultar pronóstico y episodio oficial</a></section>
+
+<section class="waqi" aria-labelledby="waqi-title">
+<p class="source">Fuente externa · WAQI</p>
+<h2 id="waqi-title">Estaciones de Santiago · AQI externo</h2>
+<p>World Air Quality Index muestra su propia escala. Toca un punto y revisa la hora publicada por la estación.</p>
+<div class="frame" id="frame">
+<iframe src="https://aqicn.org/maplet/santiago/?lat=-33.45&amp;lng=-70.65&amp;zoom=10" title="Mapa externo de AQI en Santiago" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<button type="button" class="unlock" id="unlock" hidden><span>Tocar para usar el mapa</span></button>
+</div>
+<a class="link" href="https://aqicn.org/map/santiago/es/">Abrir el mapa en WAQI</a>
+</section>
+
+<section class="sinca" aria-labelledby="sinca-title">
+<p class="source">Fuente oficial · SINCA</p>
+<h2 id="sinca-title">Estaciones oficiales · ICAP</h2>
+<p>Última exportación disponible de SINCA, recopilada por <a href="https://datoambiental.cl/aire?region=Metropolitana">Dato Ambiental</a>. Consulta el tablero para ver si hay un registro posterior.</p>
+<details open><summary>Mapa de estaciones</summary><div id="map" aria-label="Mapa esquemático de Santiago, norte arriba"></div><small>Ubicación relativa · Norte arriba</small></details>
+<div id="list"></div>
+<div class="dock">
+<p id="msg" role="status"></p>
+<nav aria-label="Vista de estaciones"><button id="all" type="button" aria-pressed="true">Todas</button><button id="fav" type="button" aria-pressed="false">Favoritas</button><button id="near" type="button">Cerca de mí</button></nav>
+</div>
+</section>
+
+<section><h2>Actividad al aire libre</h2><p>En preemergencia y emergencia, el Ministerio del Medio Ambiente recomienda evitar la actividad al aire libre.</p><p class="links"><a href="https://mma.gob.cl/recomendaciones-en-alertas-sanitarias/">Recomendaciones del MMA</a><a href="https://www.airechile.mma.gob.cl/comunas/santiago">Aire Chile</a></p></section>
+
+<footer><p>Los registros en línea de SINCA son preliminares y se actualizan cada hora. Última consulta al listado SINCA: <time id="checked"></time> (Santiago). Respuesta: acceso denegado.</p><p class="links"><a href="https://sinca.mma.gob.cl/mapa/?r=macam">Mapa oficial MACAM</a><a href="https://sinca.mma.gob.cl/index.php/pagina/index/id/validacion">Validación de datos</a></p></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
