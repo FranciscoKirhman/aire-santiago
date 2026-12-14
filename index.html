@@ -19,26 +19,36 @@
 </head>
 <body>
 <main>
-<header><small>SANTIAGO · REGIÓN METROPOLITANA</small><h1>Aire Santiago</h1><p>Consulta las estaciones antes de salir a correr.</p></header>
+<header><small>SANTIAGO · REGIÓN METROPOLITANA</small><h1>Aire Santiago</h1></header>
 
-<section class="notice" aria-live="polite"><strong id="status">Sin mediciones en directo</strong><p>Los valores guardados corresponden a la hora indicada en cada ficha. Revisa el episodio oficial antes de salir.</p><a class="link" href="https://airerm.mma.gob.cl/calidad-del-aire/">Consultar pronóstico y episodio oficial</a></section>
+<section id="hero" class="hero" data-state="empty" aria-labelledby="station-title">
+  <p class="source">SINCA · ESTACIÓN PÚBLICA</p>
+  <h2 id="station-title">Las Condes</h2>
+  <p id="station-caption">Estación de referencia. No es una medición en tu domicilio.</p>
+  <div class="rating"><strong id="hero-index">—</strong><div><b>ICAP</b><span>MP2,5</span></div></div>
+  <p id="measurement">Esperando una lectura del Ministerio del Medio Ambiente.</p>
+  <div class="meta"><p id="observed">Hora observada: sin dato</p><p id="fetched">Consulta: sin dato</p></div>
+  <p class="fresh" id="status" role="status">Consultando SINCA…</p>
+  <div class="links"><button id="refresh" type="button">Actualizar</button><a id="hero-sinca" href="https://sinca.mma.gob.cl/index.php/estacion/index/key/D13">Ficha oficial</a></div>
+</section>
 
 <section class="waqi" aria-labelledby="waqi-title">
 <p class="source">Fuente externa · WAQI</p>
-<h2 id="waqi-title">Estaciones de Santiago · AQI externo</h2>
-<p>World Air Quality Index muestra su propia escala. Toca un punto y revisa la hora publicada por la estación.</p>
+<h2 id="waqi-title">Mapa AQI · Las Condes</h2>
+<p>WAQI usa otra escala. Toca el marcador y revisa la hora que indica. Si no muestra la hora, no lo tomes como actual.</p>
 <div class="frame" id="frame">
-<iframe src="https://aqicn.org/maplet/santiago/?lat=-33.45&amp;lng=-70.65&amp;zoom=10" title="Mapa externo de AQI en Santiago" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<iframe id="waqi-map" src="https://aqicn.org/maplet/santiago/?lat=-33.377&amp;lng=-70.523&amp;zoom=12" title="Mapa WAQI centrado en la estación pública Las Condes" referrerpolicy="no-referrer"></iframe>
 <button type="button" class="unlock" id="unlock" hidden><span>Tocar para usar el mapa</span></button>
 </div>
-<a class="link" href="https://aqicn.org/map/santiago/es/">Abrir el mapa en WAQI</a>
+<p class="links"><a href="https://aqicn.org/city/chile/las-condes/es/">Ficha WAQI Las Condes</a><a href="https://aqicn.org/map/santiago/es/">Mapa completo</a></p>
 </section>
 
 <section class="sinca" aria-labelledby="sinca-title">
 <p class="source">Fuente oficial · SINCA</p>
-<h2 id="sinca-title">Estaciones oficiales · ICAP</h2>
-<p>Última exportación disponible de SINCA, recopilada por <a href="https://datoambiental.cl/aire?region=Metropolitana">Dato Ambiental</a>. Consulta el tablero para ver si hay un registro posterior.</p>
-<details open><summary>Mapa de estaciones</summary><div id="map" aria-label="Mapa esquemático de Santiago, norte arriba"></div><small>Ubicación relativa · Norte arriba</small></details>
+<h2 id="sinca-title">Estaciones y registros ICAP</h2>
+<p>MP2,5 (promedio móvil de 24 h) e ICAP preliminares. El registro queda marcado como atrasado al superar 2 horas o si no se puede verificar la consulta.</p>
+<details id="history"><summary id="history-label">Historial de Las Condes</summary><div id="history-body"></div></details>
+<details id="archives"><summary>Exportación anterior · 13 dic, 15:00</summary><div id="archives-body"></div></details>
 <div id="list"></div>
 <div class="dock">
 <p id="msg" role="status"></p>
@@ -48,8 +58,8 @@
 
 <section><h2>Actividad al aire libre</h2><p>En preemergencia y emergencia, el Ministerio del Medio Ambiente recomienda evitar la actividad al aire libre.</p><p class="links"><a href="https://mma.gob.cl/recomendaciones-en-alertas-sanitarias/">Recomendaciones del MMA</a><a href="https://www.airechile.mma.gob.cl/comunas/santiago">Aire Chile</a></p></section>
 
-<footer><p>Los registros en línea de SINCA son preliminares y se actualizan cada hora. Última consulta al listado SINCA: <time id="checked"></time> (Santiago). Respuesta: acceso denegado.</p><p class="links"><a href="https://sinca.mma.gob.cl/mapa/?r=macam">Mapa oficial MACAM</a><a href="https://sinca.mma.gob.cl/index.php/pagina/index/id/validacion">Validación de datos</a></p></footer>
+<footer><p>SINCA suele actualizar por hora. La hora observada de SINCA (UTC−04 fijo) se convierte a la hora local de Santiago. No es la hora en que el sitio recibió el dato. Ante una lectura atrasada o sin hora verificable, consulta el <a href="https://airerm.mma.gob.cl/calidad-del-aire/">episodio y pronóstico oficial</a> antes de decidir si sales.</p><p class="links"><a href="https://sinca.mma.gob.cl/mapa/?r=macam">Mapa oficial MACAM</a><a href="https://sinca.mma.gob.cl/index.php/pagina/index/id/validacion">Validación de datos</a></p></footer>
 </main>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
